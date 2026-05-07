@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách công việc</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .btn { padding: 8px 15px; background: #28a745; color: white; text-decoration: none; border-radius: 4px; display: inline-block; }
+    </style>
+</head>
+<body>
+<h2>Danh Sách Công Việc</h2>
+<a th:href="@{/tasks/new}" class="btn">+ Thêm Công Việc Mới</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>STT</th>
+        <th>Mã công việc</th>
+        <th>Tên công việc</th>
+        <th>Hạn hoàn thành</th>
+        <th>Mức độ ưu tiên</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="task, stat : ${tasks}">
+        <td th:text="${stat.count}"></td>
+        <td th:text="${task.id}"></td>
+        <td th:text="${task.title}"></td>
+        <td th:text="${#temporals.format(task.deadline, 'dd/MM/yyyy')}"></td>
+        <td th:text="${task.priority}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(tasks)}">
+        <td colspan="5" style="text-align: center;">Chưa có công việc nào.</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

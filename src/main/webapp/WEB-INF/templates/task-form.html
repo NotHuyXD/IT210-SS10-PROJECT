@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm công việc mới</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-container { max-width: 500px; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input[type="text"], input[type="date"], select { width: 100%; padding: 8px; box-sizing: border-box; }
+        .error { color: red; font-size: 13px; font-weight: bold; margin-top: 5px; display: block; } /* Hiển thị lỗi màu đỏ [cite: 183] */
+        .btn-submit { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<h2>Thêm Mới Công Việc</h2>
+
+<div class="form-container">
+    <form th:action="@{/tasks}" th:object="${taskItem}" method="POST">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="form-group">
+            <label>Tên công việc:</label>
+            <input type="text" th:field="*{title}" placeholder="Nhập tên công việc..." />
+            <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Hạn hoàn thành:</label>
+            <input type="date" th:field="*{deadline}" />
+            <span class="error" th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Mức độ ưu tiên:</label>
+            <select th:field="*{priority}">
+                <option value="">-- Chọn mức độ --</option>
+                <option value="HIGH">HIGH (Cao)</option>
+                <option value="MEDIUM">MEDIUM (Trung bình)</option>
+                <option value="LOW">LOW (Thấp)</option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}"></span>
+        </div>
+
+        <button type="submit" class="btn-submit">Lưu Công Việc</button>
+        <a th:href="@{/tasks}" style="margin-left: 10px; text-decoration: none; color: #666;">Hủy bỏ</a>
+    </form>
+</div>
+</body>
+</html>
